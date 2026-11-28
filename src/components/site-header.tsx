@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowRight, Sparkles } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { Logo } from "./logo";
 import { BRAND_CONFIG } from "@/lib/brand";
 
@@ -37,21 +37,21 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Top Editorial Announcement Banner - Fanout Style */}
-      <div className="relative bg-[#0d1512] text-white border-b border-white/[0.08] text-[11px] font-mono py-2 px-4 overflow-hidden z-50">
+      {/* Top Clean Editorial Announcement Strip */}
+      <div className="bg-[#04432e] text-white text-[11px] font-sans py-2.5 px-4 z-50 border-b border-black/10">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 truncate">
-            <span className="bg-[#04432e] border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded text-[10px] tracking-wider font-semibold uppercase">
-              2-Day Trial
+            <span className="bg-white/15 text-white px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider">
+              Campus Trial
             </span>
-            <span className="text-neutral-300 truncate">
-              We teach on your college campus 100% free on any topic. Review student results before hiring.
+            <span className="text-white/90 truncate">
+              We teach live on your college campus for 2 days 100% free on any topic. Review student results before hiring.
             </span>
           </div>
 
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors shrink-0 tracking-wider uppercase text-[10px]"
+            className="hidden sm:inline-flex items-center gap-1.5 text-white/90 hover:text-white transition-colors shrink-0 font-mono text-[10px] tracking-wider uppercase font-medium underline underline-offset-2"
           >
             <span>Request Trial Dates</span>
             <ArrowRight className="w-3 h-3" />
@@ -61,14 +61,14 @@ export function SiteHeader() {
 
       {/* Main Sticky Navbar */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        className={`sticky top-0 z-50 transition-all duration-200 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md border-b border-black/[0.06] shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
-            : "bg-white border-b border-black/[0.05]"
+            ? "bg-white/95 backdrop-blur-md border-b border-black/[0.08] shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
+            : "bg-white border-b border-black/[0.06]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
-          <div className="flex items-center justify-between h-16 md:h-18">
+          <div className="flex items-center justify-between h-16 md:h-20">
             <Link
               href="/"
               className="flex items-center rounded focus-visible:ring-1 focus-visible:ring-black"
@@ -80,14 +80,14 @@ export function SiteHeader() {
 
             {/* Desktop Navigation */}
             <nav
-              className="hidden md:flex items-center gap-7"
+              className="hidden md:flex items-center gap-8"
               aria-label="Main Navigation"
             >
               {HEADER_NAV.map((item) => (
                 <a
                   key={item.id}
                   href={item.href}
-                  className="text-[13px] font-sans font-medium tracking-normal text-neutral-600 hover:text-[#04432e] transition-colors"
+                  className="text-xs font-sans font-medium text-neutral-600 hover:text-[#04432e] transition-colors"
                 >
                   {item.label}
                 </a>
@@ -100,7 +100,7 @@ export function SiteHeader() {
                 href="#contact"
                 className="group relative bg-[#04432e] hover:bg-[#033423] text-white text-[11px] font-mono font-medium tracking-[0.12em] uppercase px-6 py-2.5 rounded-full transition-all duration-200 inline-flex items-center gap-2 shadow-xs"
               >
-                <span>Book 2-Day Trial</span>
+                <span>Book 2-Day Free Trial</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
             </div>
