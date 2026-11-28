@@ -1,26 +1,254 @@
 @import "tailwindcss";
 
+/* ══════════════════════════════════════════════════════════════
+   CLOSEPREP ULTRA-PREMIUM EDITORIAL DESIGN SYSTEM
+   Light Architectural Canvas · Refined Serif & Sans Hierarchy
+   Vast Spatial Rhythm & Breathing Room
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Self-Hosted Luxury Typography ── */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/InstrumentSerif-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/PlusJakartaSans-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/PlusJakartaSans-SemiBold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/JetBrainsMono-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/JetBrainsMono-Medium.ttf") format("truetype");
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #ffffff;
+  --bg-canvas: #fafaf9;
+  --bg-subtle: #f5f6f4;
+  --bg-muted: #eeefec;
+  
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --border: rgba(4, 67, 46, 0.08);
+  --border-subtle: rgba(4, 67, 46, 0.04);
+  --border-strong: rgba(4, 67, 46, 0.25);
+
+  --ink-primary: #04432e;
+  --ink-secondary: #1a4d3b;
+  --ink-muted: #4a6b5d;
+  --ink-subtle: #7d968b;
+
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink-primary);
+  --color-black: #04432e;
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    font-size: 100%; /* Crisp, legible typography on mobile screens */
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--ink-primary);
+    background-color: var(--bg);
+    overflow-x: hidden;
+  }
+
+  /* 80% proportional visual scale on desktop/laptop displays */
+  @media (min-width: 1024px) {
+    html {
+      font-size: 80%;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+    width: 100%;
+    min-height: 100%;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #04432e;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #04432e;
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+    font-weight: 400;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ══════════════════════════════════════════════════════════════
+   ARCHITECTURAL DOT MATRIX & CANVAS TEXTURES
+   ══════════════════════════════════════════════════════════════ */
+
+/* Very delicate, subtle ambient grid */
+.bg-grid-editorial {
+  background-size: 56px 56px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+}
+
+/* Precision Subtle Dot Texture */
+.bg-dots-editorial {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-dots-fine {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Radial Vignette Mask */
+.mask-radial-gentle {
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 40%, transparent 100%);
+}
+
+/* Ultra-Slow, Silky Smooth Transitions */
+.luxury-card {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.45s ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 0, 0, 0.22);
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.05);
+}
+
+/* Architectural Crosshair Corners */
+.corner-cross {
+  position: relative;
+}
+
+.corner-cross::before {
+  content: "+";
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #a8a8a4;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.corner-cross::after {
+  content: "+";
+  position: absolute;
+  bottom: -7px;
+  right: -7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #a8a8a4;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Breathing Room Tables: Airy, Elegant, Comfortable */
+.table-editorial {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-editorial th {
+  padding: 1.25rem 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.table-editorial td {
+  padding: 1.75rem 2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  vertical-align: middle;
+}
+
+.table-editorial tr:last-child td {
+  border-bottom: none;
+}
+
+.table-editorial tr:hover td {
+  background-color: rgba(0, 0, 0, 0.015);
+}
+
+/* Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dcdcd8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #999994;
 }
