@@ -2,129 +2,121 @@ export type FounderProfile = {
   id: string;
   name: string;
   role: string;
-  college: string;
-  degree: string;
-  photoUrl: string;
+  title: string;
   bio: string;
-  technicalSkills: string[];
-  verifiedAchievements: string[];
-  mentoringExperience: string;
-  clubLeadership: string;
-  githubUrl: string;
-  linkedinUrl: string;
+  topicsTaught: string[];
+  keyStats: { value: string; label: string }[];
+  previousWork: string[];
+  portfolioUrl?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
 };
 
 export const FOUNDERS: FounderProfile[] = [
   {
-    id: "founder-1",
-    name: "[Founder Name 1]",
-    role: "Co-Founder & Technical Curriculum Lead",
-    college:
-      "[Engineering College / Institute Name, e.g. Tier-1/2 Engineering College, Bengaluru]",
-    degree: "B.Tech in Computer Science & Engineering (Batch 2025/2026)",
-    photoUrl:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-    bio: "Passionate competitive programmer and peer mentor. Experienced in breaking down abstract algorithmic concepts into bite-sized mental models. Driven to help fellow engineering students achieve placement excellence.",
-    technicalSkills: [
-      "Data Structures & Algorithms",
-      "C++",
-      "Python",
-      "System Architecture",
-      "PostgreSQL",
+    id: "poorvik",
+    name: "Poorvik K.G.",
+    role: "Co-Founder & Competitive Programming Lead",
+    title: "LeetCode Guardian · 4,000+ Problems Solved · Former Nucleus Club President",
+    bio: "Dedicated problem solver and technology enthusiast with a strong foundation in Data Structures and Algorithms, having solved over 4,000 problems. A LeetCode Guardian with a global ranking of 2,000 and Institute Rank 1 on GeeksforGeeks. Passionate about Backend Development and System Design. Beyond his technical pursuits, he has demonstrated strong leadership and community-building abilities through his roles as President of the Nucleus Club and Campus Representative. Having guided over 1,000 students in Data Structures and Algorithms, he is passionate about sharing knowledge, mentoring aspiring developers, and making quality technical education more accessible.",
+    topicsTaught: [
+      "Advanced Data Structures & Algorithms",
+      "Competitive Programming & Codeforces Drills",
+      "Online Assessment (OA) Speed Strategy",
+      "Backend Architecture & Database Foundations",
     ],
-    verifiedAchievements: [
-      "Solved 700+ Data Structures & Algorithms problems across LeetCode & Codeforces",
-      "Knight / Candidate Master rank (or equivalent competitive platform badge)",
-      "Finalist in National Inter-College Hackathon 2024",
-      "Conducted 30+ peer mentoring sessions for 2nd and 3rd-year junior students",
+    keyStats: [
+      { value: "4,000+", label: "Problems Solved" },
+      { value: "Top 2,000", label: "LeetCode Global Rank" },
+      { value: "Rank 1", label: "GeeksforGeeks Institute" },
+      { value: "1,000+", label: "Students Guided" },
     ],
-    mentoringExperience:
-      "Led campus coding circles and conducted hands-on DSA workshops for 200+ batchmates.",
-    clubLeadership:
-      "Head of Technical Events / Coding Club Lead at College Technical Society.",
-    githubUrl: "https://github.com/placeholder-founder1",
-    linkedinUrl: "https://linkedin.com/in/placeholder-founder1",
+    previousWork: [
+      "President & Technical Lead at Nucleus Club, spearheading campus-wide coding cohorts",
+      "Designed and delivered structured DSA bootcamps for over 1,000 collegiate students",
+      "Consistent LeetCode Guardian rating in weekly global algorithmic contests",
+      "Built resilient backend microservices and database schemas for campus platforms",
+    ],
+    githubUrl: "https://github.com/poorvikkg",
+    linkedinUrl: "https://linkedin.com/in/poorvikkg",
   },
   {
-    id: "founder-2",
-    name: "[Founder Name 2]",
+    id: "prajwal",
+    name: "Prajwal Gaonkar",
+    role: "Co-Founder & Systems Architecture Lead",
+    title: "Open-Source Contributor · Systems Scaler · Former Nucleus Tech Lead",
+    bio: "Prajwal Gaonkar is an open-source contributor and former Technical Lead at Nucleus, with a strong foundation in DSA, system design, software development, and AI/ML. He has mentored 200+ students, helping them strengthen their technical fundamentals, develop problem-solving abilities, and explore emerging technologies. With hands-on experience building and scaling systems, he brings both practical technical knowledge and a passion for simplifying complex concepts and making technology accessible to students.",
+    topicsTaught: [
+      "High-Scale System Design (LLD & HLD)",
+      "Applied Machine Learning & AI Systems",
+      "Scalable Software Development & Clean Architecture",
+      "Algorithmic Problem Solving & System Trade-Offs",
+    ],
+    keyStats: [
+      { value: "200+", label: "Students Mentored" },
+      { value: "Former Tech Lead", label: "Nucleus Club" },
+      { value: "Open Source", label: "Active Contributor" },
+      { value: "Systems & AI", label: "Core Specialization" },
+    ],
+    previousWork: [
+      "Architected and deployed high-traffic software platforms as Nucleus Technical Lead",
+      "Authored open-source libraries and developer tools for the engineering community",
+      "Conducted specialized System Design and AI/ML bootcamps for engineering cohorts",
+      "Mentored 200+ students from zero baseline to advanced software engineering competence",
+    ],
+    portfolioUrl: "https://prajwalgaonkar.in",
+    githubUrl: "https://github.com/prajwalgaonkar",
+    linkedinUrl: "https://linkedin.com/in/prajwalgaonkar",
+  },
+  {
+    id: "rakshith",
+    name: "Rakshith D souza",
     role: "Co-Founder & Full-Stack Systems Lead",
-    college:
-      "[Engineering College / Institute Name, e.g. Engineering Institute, Pune/Hyderabad]",
-    degree: "B.Tech in Information Technology / CSE (Batch 2025/2026)",
-    photoUrl:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-    bio: "Full-stack software developer with hands-on experience building production web applications and APIs. Passionate about teaching practical software craftsmanship rather than textbook rote memorization.",
-    technicalSkills: [
-      "TypeScript / JavaScript",
-      "React & Next.js",
-      "Node.js & Express",
-      "SQL & Redis",
-      "Docker & Git",
+    title: "Systems Engineer · 10+ Hackathons · Former Nucleus Development Lead",
+    bio: "Rakshith D souza is a software engineer with deep expertise in Data Structures and Algorithms, full-stack development, and system design. As former Development Lead at Nucleus Club, he directed technical initiatives, architected and delivered software platforms, and built a collaborative engineering culture that mentored 100+ aspiring developers. His experience spans backend engineering, 3D graphics, and game development, and he brings a systems-level perspective shaped by a long-standing focus on Linux and operating systems. A recognized participant in 10+ hackathons and an active open-source contributor, he is committed to solving real-world problems with well-engineered solutions and to sharing his knowledge with the developer community.",
+    topicsTaught: [
+      "Full-Stack Web Systems & Production Engineering",
+      "Linux, Operating Systems & Low-Level Internals",
+      "Backend Architecture & Distributed Databases",
+      "Rapid Hackathon MVP Prototyping & 3D Graphics",
     ],
-    verifiedAchievements: [
-      "Built and deployed 4 production web applications with 10k+ active student users",
-      "Open-source contributor to popular developer tools and libraries",
-      "Ranked in top 5% in national university programming challenge",
-      "Mentored 150+ students in Git workflows and capstone project architectures",
+    keyStats: [
+      { value: "10+", label: "Hackathons Recognized" },
+      { value: "100+", label: "Developers Mentored" },
+      { value: "Former Dev Lead", label: "Nucleus Club" },
+      { value: "Linux & OS", label: "Systems Perspective" },
     ],
-    mentoringExperience:
-      "Mentored junior batches in building their first deployed full-stack web applications.",
-    clubLeadership:
-      "President of Web & Open Source Developers Community on campus.",
-    githubUrl: "https://github.com/placeholder-founder2",
-    linkedinUrl: "https://linkedin.com/in/placeholder-founder2",
-  },
-  {
-    id: "founder-3",
-    name: "[Founder Name 3]",
-    role: "Co-Founder & Placement Aptitude & Analytics Lead",
-    college:
-      "[Engineering College / Institute Name, e.g. Technical University, Chennai/Delhi]",
-    degree: "B.Tech in Computer Science / ECE (Batch 2025/2026)",
-    photoUrl:
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
-    bio: "Specialist in quantitative aptitude, speed mathematics, and logical reasoning frameworks. Passionate about helping students conquer the high-rejection first screening rounds of campus placements.",
-    technicalSkills: [
-      "Speed Mathematics",
-      "Analytical Reasoning",
-      "Python for Data Analysis",
-      "Test Automation",
-      "DBMS",
+    previousWork: [
+      "Directed software platform initiatives and engineering culture at Nucleus Club",
+      "Built full-stack production platforms, real-time backend systems, and 3D graphics engines",
+      "Competed and placed in 10+ major collegiate and national hackathons",
+      "Guided 100+ junior developers in Linux tooling, clean Git practices, and full-stack deployment",
     ],
-    verifiedAchievements: [
-      "Scored 99.4th percentile in National Aptitude & Quantitative Assessment benchmarks",
-      "Designed structured speed-solving heuristic sheets adopted by 300+ students",
-      "Cleared technical and aptitude rounds of 4 top product and consulting firms",
-      "Organized mock placement drives across 3 engineering colleges",
-    ],
-    mentoringExperience:
-      "Trained 400+ students on aptitude elimination strategies and interview composure.",
-    clubLeadership:
-      "Lead Coordinator for Placement Preparation Cell and Student Training Council.",
-    githubUrl: "https://github.com/placeholder-founder3",
-    linkedinUrl: "https://linkedin.com/in/placeholder-founder3",
+    githubUrl: "https://github.com/rakshithdsouza",
+    linkedinUrl: "https://linkedin.com/in/rakshithdsouza",
   },
 ];
 
-export const FOUNDER_PHILOSOPHY = {
-  quote:
-    "We are engineering students who actively navigate modern campus recruitment and developer standards every day. We don't preach outdated syllabus slides — we teach what actually works in the interview room and on production codebases.",
-  highlights: [
+export const TRIAL_PROCESS = {
+  duration: "2 Days Free On-Campus Trial",
+  tagline: "Teach for Free · Review the Impact · Hire Full-Time",
+  description:
+    "We visit your college campus and deliver a 2-day live technical training workshop at zero cost. You choose which topic we teach (flexible: DSA, Full-Stack, System Design, or AI/ML). After 2 days, review student feedback and diagnostic performance to decide if you want us for full-time placement training.",
+  steps: [
     {
-      title: "Zero Generational Gap",
-      description:
-        "Unlike veteran corporate trainers who haven't written modern code in years, we teach using the exact tools, patterns, and environments recruiters test today.",
+      step: "01",
+      title: "Pick Any Topic",
+      desc: "Completely flexible. Select DSA, Full-Stack Development, System Design, or AI/ML based on your students' immediate placement needs.",
     },
     {
-      title: "Relatable & Approachable",
-      description:
-        "Students never hesitate to ask 'silly' questions to peers. Our interactive sessions eliminate classroom anxiety and spark active participation.",
+      step: "02",
+      title: "2-Day Free Campus Trial",
+      desc: "We teach live in your computer labs on empty screens for 2 days. 100% free of charge, with zero institutional budget required.",
     },
     {
-      title: "No Exaggerated Pretense",
-      description:
-        "We are honest about who we are: high-achieving engineering students building a world-class training company, offering a free pilot so colleges can test our merit first.",
+      step: "03",
+      title: "Review & Hire Full-Time",
+      desc: "Review student feedback, engagement, and benchmark problem-solving results. If your faculty and students love the outcomes, bring us for full-time training.",
     },
   ],
 };

@@ -1,0 +1,251 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowRight, CheckCircle2, ChevronDown, Sparkles, HelpCircle } from "lucide-react";
+import { TechBadge } from "@/components/ui/tech-badge";
+
+const FAQS = [
+  {
+    question: "Why do you teach for 2 days completely for free?",
+    answer:
+      "Most colleges have been burned by generic training vendors who deliver slide presentations that leave students unprepared for real product-company hiring rounds. We believe in proving our pedagogical rigor first. After 2 days of live empty-screen coding and direct student engagement, you will know with 100% confidence whether our training moves the needle.",
+  },
+  {
+    question: "Can our college choose which topic is taught during the trial?",
+    answer:
+      "Yes, completely. You can select Data Structures & Algorithms, High-Throughput System Design, Full-Stack Systems, or Applied AI/ML based on your current semester syllabus or the specific placement drives your students are preparing for.",
+  },
+  {
+    question: "Are there any hidden charges, travel fees, or student fees?",
+    answer:
+      "None. The 2-day trial is 100% free of institutional cost and free for participating students. We do not charge training fees for the trial. It is an opportunity for both sides to evaluate mutual fit.",
+  },
+  {
+    question: "What lab infrastructure does the college need to provide?",
+    answer:
+      "A standard computer lab with working internet connectivity and projectors or individual screens where students can write code in real time alongside our mentors. No special software installations are required.",
+  },
+  {
+    question: "What happens after the 2-day trial concludes?",
+    answer:
+      "We generate an objective diagnostic benchmark report detailing student attendance, problem-solving completion rates, and feedback surveys. If college leadership and students are impressed with the outcomes, we discuss options for a full-time semester or annual placement partnership.",
+  },
+];
+
+export function TrialSection() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  return (
+    <section id="trial" className="relative bg-white py-14 sm:py-20 lg:py-28 border-b border-black/[0.06] overflow-hidden">
+      {/* Background delicate grid */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-grid-editorial opacity-35 mask-radial-gentle"
+        aria-hidden="true"
+      />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 space-y-16 sm:space-y-20">
+        {/* Section 1: Engagement Plans - Fanout Screenshot 7 */}
+        <div className="space-y-10 sm:space-y-12">
+          {/* Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 border-b border-black/[0.06]">
+            <div className="space-y-2 sm:space-y-3 max-w-3xl">
+              <span className="font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400 block">
+                // ENGAGEMENT PLANS
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl text-[#04432e] tracking-tight font-normal">
+                Review first. Then partner.
+              </h2>
+              <p className="text-xs sm:text-sm md:text-base text-neutral-600 font-sans font-normal leading-relaxed max-w-2xl">
+                A simple, zero-risk pathway for engineering colleges to elevate placement outcomes without budgetary guesswork.
+              </p>
+            </div>
+
+            <a
+              href="#contact"
+              className="group font-mono text-xs font-semibold uppercase tracking-[0.14em] text-black hover:opacity-75 transition-opacity inline-flex items-center gap-2 shrink-0 border-b border-black pb-1 self-start md:self-auto"
+            >
+              <span>Schedule Campus Visit</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
+
+          {/* 2 Plans Side by Side */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Card 1: 2-Day Free Trial */}
+            <div className="relative bg-[#FAFAF8] border-2 border-[#04432e] rounded-3xl p-6 sm:p-10 shadow-[0_8px_30px_rgba(4,67,46,0.06)] flex flex-col justify-between space-y-8">
+              {/* Popular / Recommended Pill */}
+              <div className="absolute -top-3.5 left-8 bg-[#04432e] text-white font-mono text-[10px] uppercase font-bold tracking-[0.16em] px-3.5 py-1 rounded-full shadow-2xs">
+                Zero Budget Required
+              </div>
+
+              <div className="space-y-6 pt-2">
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between">
+                    <h3 className="font-sans font-semibold text-2xl text-neutral-900">
+                      2-Day On-Campus Trial
+                    </h3>
+                    <div className="text-right">
+                      <span className="font-serif italic text-3xl sm:text-4xl text-[#04432e]">
+                        ₹0
+                      </span>
+                      <span className="font-mono text-[11px] text-neutral-500 block">
+                        / 100% Free
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans">
+                    Invite our 3 mentors to your computer labs for 2 days. Experience our live coding pedagogy firsthand.
+                  </p>
+                </div>
+
+                <div className="space-y-3 pt-2 border-t border-black/[0.06]">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#04432e] font-semibold block">
+                    WHAT IS INCLUDED IN THE 2 DAYS:
+                  </span>
+                  <ul className="space-y-2.5 text-xs sm:text-sm font-sans text-neutral-700">
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                      <span>Any 1 domain of choice (DSA, System Design, Full-Stack, or AI/ML)</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                      <span>16 hours of live, hands-on lab sessions on empty screens</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                      <span>Zero institutional budget, zero paperwork, zero advance cost</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                      <span>Diagnostic benchmark test and student feedback report</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                      <span>Direct teaching by LeetCode Guardian and former Nucleus Tech Leads</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-black/[0.06]">
+                <a
+                  href="#contact"
+                  className="w-full bg-[#04432e] hover:bg-[#033423] text-white text-center text-xs font-mono font-medium tracking-[0.14em] uppercase py-3.5 rounded-full inline-flex items-center justify-center gap-2 shadow-xs transition-all"
+                >
+                  <span>Book 2-Day Free Trial</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Card 2: Full-Time Partnership */}
+            <div className="relative bg-white border border-black/[0.08] rounded-3xl p-6 sm:p-10 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-8">
+              <div className="space-y-6 pt-2">
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between">
+                    <h3 className="font-sans font-semibold text-2xl text-neutral-900">
+                      Full-Time Partnership
+                    </h3>
+                    <div className="text-right">
+                      <span className="font-sans font-semibold text-lg sm:text-xl text-neutral-800">
+                        Custom Plan
+                      </span>
+                      <span className="font-mono text-[11px] text-neutral-500 block">
+                        Semester Engagement
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans">
+                    Long-term placement acceleration designed to systematically convert college batches into top-tier software offers.
+                  </p>
+                </div>
+
+                <div className="space-y-3 pt-2 border-t border-black/[0.06]">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500 font-semibold block">
+                    SEMESTER PROGRAM CAPABILITIES:
+                  </span>
+                  <ul className="space-y-2.5 text-xs sm:text-sm font-sans text-neutral-700">
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
+                      <span>Comprehensive curriculum covering DSA, System Design, Full-Stack &amp; AI</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
+                      <span>Weekly timed OA screening simulations mimicking FAANG/Tier-1 patterns</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
+                      <span>Production-grade capstone engineering projects for candidate resumes</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
+                      <span>1-on-1 mock technical interviews and behavioral communication drills</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
+                      <span>Continuous student tracking portal with batch-wide performance analytics</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-black/[0.06]">
+                <a
+                  href="#contact"
+                  className="w-full bg-white hover:bg-neutral-50 text-neutral-800 border border-black/[0.12] hover:border-black text-center text-xs font-mono font-medium tracking-[0.14em] uppercase py-3.5 rounded-full inline-flex items-center justify-center gap-2 transition-all"
+                >
+                  <span>Request College Proposal</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 2: FAQ Accordion - Fanout Screenshot 7 Bottom */}
+        <div id="faq" className="pt-12 border-t border-black/[0.06] space-y-8">
+          <div className="space-y-2 max-w-2xl">
+            <span className="font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400 block">
+              // QUESTIONS &amp; ANSWERS
+            </span>
+            <h3 className="text-2xl sm:text-3xl text-[#04432e] tracking-tight font-normal">
+              Questions colleges ask before joining.
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-600 font-sans leading-relaxed">
+              Clear answers regarding our 2-day on-campus trial, curriculum topics, and partnership model.
+            </p>
+          </div>
+
+          <div className="divide-y divide-black/[0.06] border-t border-b border-black/[0.06]">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+
+              return (
+                <div key={idx} className="py-5 sm:py-6">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between text-left gap-4 font-sans font-medium text-base sm:text-lg text-neutral-900 hover:text-[#04432e] transition-colors cursor-pointer"
+                  >
+                    <span>{faq.question}</span>
+                    <ChevronDown
+                      className={`w-5 h-5 text-neutral-400 shrink-0 transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-[#04432e]" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div className="pt-3 pr-6 text-xs sm:text-sm text-neutral-600 font-sans leading-relaxed animate-in fade-in-50 duration-200">
+                      <p>{faq.answer}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
