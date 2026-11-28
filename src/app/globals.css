@@ -93,7 +93,7 @@
     font-family: var(--font-sans);
     color: var(--ink-primary);
     background-color: var(--bg);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* 80% proportional visual scale on desktop/laptop displays */
@@ -106,7 +106,7 @@
   body {
     background-color: var(--bg);
     color: var(--ink-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     min-height: 100%;
     line-height: 1.7;

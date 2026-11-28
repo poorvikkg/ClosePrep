@@ -55,21 +55,21 @@ const REVIEWS = [
 
 export function TrackRecordSection() {
   return (
-    <section id="reviews" className="relative bg-[#FAFAF8] py-14 sm:py-20 lg:py-28 border-b border-black/[0.08] overflow-hidden">
+    <section id="reviews" className="relative bg-[#FAFAF8] py-12 sm:py-20 lg:py-28 border-b border-black/[0.08] overflow-hidden">
       {/* Background delicate grid */}
       <div
-        className="pointer-events-none absolute inset-0 bg-grid-editorial opacity-30 mask-radial-gentle"
+        className="pointer-events-none absolute inset-0 bg-grid-editorial opacity-25 mask-radial-gentle"
         aria-hidden="true"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 space-y-12 sm:space-y-16">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 space-y-10 sm:space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 border-b border-black/[0.08]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-black/[0.08]">
           <div className="space-y-2 sm:space-y-3 max-w-3xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 block">
               Student &amp; College Feedback
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl text-[#04432e] tracking-tight font-normal">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl text-[#04432e] tracking-tight font-normal">
               Students and colleges love ClosePrep.
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-neutral-600 font-sans font-normal leading-relaxed max-w-2xl">
@@ -87,22 +87,22 @@ export function TrackRecordSection() {
         </div>
 
         {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {REVIEWS.map((review, idx) => (
             <div
               key={idx}
-              className="bg-white border border-black/[0.08] rounded-2xl p-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+              className="bg-white border border-black/[0.08] rounded-2xl p-4 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
             >
               <div className="space-y-3">
                 {/* Author Info */}
                 <div className="flex items-center justify-between pb-3 border-b border-black/[0.05]">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#04432e]/10 border border-[#04432e]/20 text-[#04432e] font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#04432e]/10 border border-[#04432e]/20 text-[#04432e] font-mono font-bold text-xs flex items-center justify-center shrink-0">
                       {review.author.charAt(0)}
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-sans font-semibold text-xs text-neutral-900">
+                        <span className="font-sans font-semibold text-xs sm:text-sm text-neutral-900">
                           {review.author}
                         </span>
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#04432e]" />
@@ -113,7 +113,7 @@ export function TrackRecordSection() {
                     </div>
                   </div>
 
-                  <span className="font-mono text-[10px] bg-neutral-100 text-neutral-600 px-2 py-0.5 rounded font-medium">
+                  <span className="font-mono text-[9px] sm:text-[10px] bg-neutral-100 text-neutral-600 px-2 py-0.5 rounded font-medium">
                     Verified
                   </span>
                 </div>
@@ -130,7 +130,7 @@ export function TrackRecordSection() {
               </div>
 
               {/* Metric Footer */}
-              <div className="pt-3 border-t border-black/[0.05] flex items-center justify-between font-mono text-[10px] text-neutral-500">
+              <div className="pt-3 border-t border-black/[0.05] flex items-center justify-between font-mono text-[9px] sm:text-[10px] text-neutral-500">
                 <span className="font-medium text-neutral-800">{review.role}</span>
                 <span className="text-[#04432e] bg-[#04432e]/5 px-2 py-0.5 rounded font-medium">
                   {review.metric}
