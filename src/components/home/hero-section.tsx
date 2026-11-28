@@ -225,8 +225,8 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Target Companies & Platforms Section - Authentic Brand Logo Placeholders */}
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 mt-12 sm:mt-16 pt-8 border-t border-black/[0.08]">
+      {/* Target Companies & Platforms Section - Moving Ticker with Authentic Brand Logo Placeholders */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 mt-12 sm:mt-16 pt-8 border-t border-black/[0.08] overflow-hidden">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pb-4 text-center sm:text-left">
           <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-neutral-500 font-medium">
             Preparing students for Tier-1 hiring rounds and OA screening at:
@@ -236,26 +236,28 @@ export function HeroSection() {
           </span>
         </div>
 
-        {/* Company Logo Placeholders Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3.5 pt-2">
-          {companyLogos.map((company, idx) => (
-            <div
-              key={idx}
-              className="group bg-[#FAFAF8] border border-black/[0.06] hover:border-black/[0.2] rounded-xl p-3 flex items-center gap-3 transition-all duration-200 hover:shadow-xs"
-            >
-              <div className="w-8 h-8 rounded-lg bg-white border border-black/[0.06] flex items-center justify-center shrink-0 shadow-2xs text-neutral-800 group-hover:text-black transition-colors">
-                {company.svg}
+        {/* Moving Company Logos Marquee with smooth gradient edge fade */}
+        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] py-2">
+          <div className="animate-marquee-scroll flex gap-3 sm:gap-4 items-center">
+            {[...companyLogos, ...companyLogos].map((company, idx) => (
+              <div
+                key={idx}
+                className="group bg-[#FAFAF8] border border-black/[0.08] hover:border-black/[0.2] rounded-xl p-3 flex items-center gap-3 transition-all duration-200 shrink-0 w-44 sm:w-52 shadow-2xs hover:shadow-xs"
+              >
+                <div className="w-8 h-8 rounded-lg bg-white border border-black/[0.06] flex items-center justify-center shrink-0 shadow-2xs text-neutral-800 group-hover:text-black transition-colors">
+                  {company.svg}
+                </div>
+                <div className="text-left overflow-hidden">
+                  <span className="font-sans font-semibold text-xs sm:text-sm text-neutral-900 tracking-tight block truncate">
+                    {company.name}
+                  </span>
+                  <span className="font-mono text-[9px] sm:text-[10px] text-neutral-500 block truncate">
+                    {company.category}
+                  </span>
+                </div>
               </div>
-              <div className="text-left overflow-hidden">
-                <span className="font-sans font-semibold text-xs sm:text-sm text-neutral-900 tracking-tight block truncate">
-                  {company.name}
-                </span>
-                <span className="font-mono text-[9px] text-neutral-500 block truncate">
-                  {company.category}
-                </span>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

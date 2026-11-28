@@ -49,20 +49,13 @@ export function Logo({
         </svg>
       </div>
 
-      <div className="flex items-baseline gap-1.5">
+      <div className="flex items-center">
         <span
-          className={`font-sans text-lg font-bold tracking-tight ${
+          className={`font-sans text-lg sm:text-xl font-bold tracking-tight ${
             inverted ? "text-white" : "text-[#04432e]"
           }`}
         >
           {BRAND_NAME}
-        </span>
-        <span
-          className={`font-mono text-[10px] uppercase tracking-[0.2em] font-semibold ${
-            inverted ? "text-white/70" : "text-[#04432e]/60"
-          }`}
-        >
-          INSTITUTE
         </span>
       </div>
     </span>

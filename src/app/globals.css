@@ -252,3 +252,23 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #999994;
 }
+
+/* Smooth Infinite Marquee for Moving Company Logos */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-scroll {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee-scroll:hover {
+  animation-play-state: paused;
+}
