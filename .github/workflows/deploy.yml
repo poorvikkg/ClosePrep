@@ -30,6 +30,9 @@ jobs:
       - name: Setup Pages configuration
         id: pages
         uses: actions/configure-pages@v5
+        continue-on-error: true
+        with:
+          enablement: true
 
       - name: Install dependencies
         run: npm ci
@@ -37,7 +40,7 @@ jobs:
       - name: Build and export static site with Next.js
         run: npx next build
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path || '/ClosePrep' }}
           GITHUB_PAGES: "true"
 
       - name: Upload GitHub Pages artifact
