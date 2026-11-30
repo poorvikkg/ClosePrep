@@ -3,26 +3,26 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "ClosePrep: Placement-Focused Technical Training",
+    default: "ClosePrep | Technical Learning Maps for Placement Prep",
     template: "%s · ClosePrep",
   },
   description:
-    "Hands-on Competitive Programming, Open-Source Development, Hackathons, and Applied AI training directly on campus for engineering colleges.",
+    "Explore structured learning paths in data structures, system design, full-stack engineering, and applied AI, with practical placement training for students and colleges.",
   authors: [{ name: "ClosePrep Technologies" }],
   metadataBase: new URL("https://closeprep.in"),
   openGraph: {
     type: "website",
     siteName: "ClosePrep",
-    title: "ClosePrep: Placement-Focused Technical Training",
+    title: "ClosePrep | Technical Learning Maps for Placement Prep",
     description:
-      "Hands-on Competitive Programming, Open-Source Development, Hackathons, and Applied AI training directly on campus for engineering colleges.",
+      "Explore structured learning paths in data structures, system design, full-stack engineering, and applied AI, with practical placement training for students and colleges.",
     url: "https://closeprep.in/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ClosePrep: Placement-Focused Technical Training",
+    title: "ClosePrep | Technical Learning Maps for Placement Prep",
     description:
-      "Hands-on Competitive Programming, Open-Source Development, Hackathons, and Applied AI training directly on campus for engineering colleges.",
+      "Explore structured learning paths in data structures, system design, full-stack engineering, and applied AI, with practical placement training for students and colleges.",
   },
   icons: {
     icon: "/favicon.svg",

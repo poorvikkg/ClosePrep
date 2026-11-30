@@ -1,264 +1,81 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, PlayCircle } from "lucide-react";
+import { CompanyLogoRotator } from "@/components/home/company-logo-rotator";
+
+const courseCards = [
+  { title: "Data Structures", detail: "Patterns · Practice · OAs", color: "bg-[#173e2b]", text: "text-[#e7edba]", className: "left-[-16px] top-[82px] -rotate-[13deg]" },
+  { title: "System Design", detail: "Concepts · Cases · Builds", color: "bg-[#fff6df]", text: "text-[#7b4933]", className: "left-[70px] top-[105px] rotate-[9deg]" },
+  { title: "Full-Stack", detail: "Build and ship projects", color: "bg-[#f3edff]", text: "text-[#463274]", className: "left-[23px] top-[177px] -rotate-[3deg]" },
+];
 
 export function HeroSection() {
-  const companyLogos = [
-    {
-      name: "Google",
-      category: "Software Engineer",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" />
-        </svg>
-      ),
-    },
-    {
-      name: "Microsoft",
-      category: "SDE I / II",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <path d="M0 0h11.377v11.377H0zM12.623 0H24v11.377H12.623zM0 12.623h11.377V24H0zM12.623 12.623H24V24H12.623z" />
-        </svg>
-      ),
-    },
-    {
-      name: "Amazon",
-      category: "SDE Prep",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <path d="M13.92 18.2c-5.88 4.2-11.8 1.4-13.88.2-1.04-.6-.24-.96.32-.88 3.8.52 8.92-.68 12.44-3.56.68-.56 1.48.24 1.12.84zm1.16-2.28c.44-.72 2.64-1.32 4.12-1.32.72 0 1.28.2 1.48.64.12.28-.04.6-.28.84-1.4 1.4-4.8 1.04-5.32-.16zm2.44-12.76c-3.4 0-6.16 2.76-6.16 6.16 0 3.4 2.76 6.16 6.16 6.16s6.16-2.76 6.16-6.16c0-3.4-2.76-6.16-6.16-6.16z" />
-        </svg>
-      ),
-    },
-    {
-      name: "Uber",
-      category: "Backend Systems",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" fill="none" />
-          <path d="M8 8v5a4 4 0 0 0 8 0V8h-2v5a2 2 0 0 1-4 0V8H8z" />
-        </svg>
-      ),
-    },
-    {
-      name: "Atlassian",
-      category: "Systems Engineer",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <path d="M11.53 1.25a.8.8 0 0 0-.82.49L6.5 12.25a.8.8 0 0 0 .74 1.09h7.48a.8.8 0 0 0 .74-.49L12.27 1.74a.8.8 0 0 0-.74-.49zm.94 10.09H8.62l2.91-7.05 2.94 7.05zM12.47 22.75a.8.8 0 0 0 .82-.49l4.21-10.51a.8.8 0 0 0-.74-1.09H9.28a.8.8 0 0 0-.74.49l3.19 11.11a.8.8 0 0 0 .74.49z" />
-        </svg>
-      ),
-    },
-    {
-      name: "Oracle",
-      category: "Cloud Infrastructure",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <path d="M16.42 4.25H7.58A7.58 7.58 0 1 0 15.16 19.4h8.84A7.58 7.58 0 1 0 16.42 4.25zm0 10.9H7.58a3.32 3.32 0 1 1 0-6.64h8.84a3.32 3.32 0 1 1 0 6.64z" />
-        </svg>
-      ),
-    },
-    {
-      name: "Cisco",
-      category: "Network & Core",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <path d="M2 13v3h2v-3H2zm5-4v7h2V9H7zm5-4v11h2V5h-2zm5 4v7h2V9h-2zm5 4v3h2v-3h-2z" />
-        </svg>
-      ),
-    },
-    {
-      name: "Walmart",
-      category: "Full-Stack SDE",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <path d="M12 2a1.5 1.5 0 0 1 1.5 1.5V7a1.5 1.5 0 0 1-3 0V3.5A1.5 1.5 0 0 1 12 2zm0 15a1.5 1.5 0 0 1 1.5 1.5V22a1.5 1.5 0 0 1-3 0v-3.5A1.5 1.5 0 0 1 12 17zm7.07-9.57a1.5 1.5 0 0 1 2.12 0l2.48 2.47a1.5 1.5 0 0 1-2.13 2.13L19.07 9.55a1.5 1.5 0 0 1 0-2.12zm-12.02 12a1.5 1.5 0 0 1 0-2.12l2.47-2.48a1.5 1.5 0 0 1 2.13 2.13l-2.48 2.47a1.5 1.5 0 0 1-2.12 0zm14.14 0a1.5 1.5 0 0 1-2.12 0l-2.47-2.47a1.5 1.5 0 0 1 2.12-2.13l2.47 2.48a1.5 1.5 0 0 1 0 2.12zM4.93 7.43a1.5 1.5 0 0 1 0 2.12L2.45 12.02a1.5 1.5 0 0 1-2.12-2.13l2.48-2.46a1.5 1.5 0 0 1 2.12 0z" />
-        </svg>
-      ),
-    },
-    {
-      name: "LeetCode",
-      category: "Guardian Standard",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.247 2.175 5.904 2.128 8.093-.105l3.87-3.95a1.442 1.442 0 1 0-2.062-2.015l-3.871 3.95c-1.127 1.15-3.045 1.173-4.205.048l-4.14-4.058a3.02 3.02 0 0 1-.655-.939 3.064 3.064 0 0 1-.225-.658 3.25 3.25 0 0 1 0-1.393 3.028 3.028 0 0 1 .69-1.22l3.855-4.126 5.4-5.787a1.444 1.444 0 0 0-.961-2.456z" />
-          <path d="M19.167 11.25H9.667a1.25 1.25 0 1 0 0 2.5h9.5a1.25 1.25 0 1 0 0-2.5z" />
-        </svg>
-      ),
-    },
-    {
-      name: "GeeksforGeeks",
-      category: "Institute Rank 1",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm4 0h-2V7h2v10z" />
-        </svg>
-      ),
-    },
-    {
-      name: "Goldman Sachs",
-      category: "Analyst Cutoff",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="2" fill="none" />
-          <path d="M8 12h8M12 8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      ),
-    },
-    {
-      name: "Adobe",
-      category: "Core Engineering",
-      svg: (
-        <svg viewBox="0 0 24 24" className="w-5 h-5 text-neutral-800" fill="currentColor">
-          <path d="M13.966 22h10.034l-9.03-22h-3.238l9.03 22zM0 22h10.034l-9.034-22h-1l.004.011 8.03 19.589H2.868L0 22zm9.117-9.458l2.955 7.16h3.818l-4.862-11.79-1.911 4.63z" />
-        </svg>
-      ),
-    },
-  ];
-
   return (
-    <section className="relative overflow-hidden bg-white border-b border-black/[0.08] pt-8 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
-      {/* Subtle, clean architectural grid */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-grid-editorial opacity-25 mask-radial-gentle"
-        aria-hidden="true"
-      />
+    <section className="relative isolate min-h-[690px] overflow-hidden bg-[radial-gradient(ellipse_at_center,#fff_38%,#f8f8f8_100%)] lg:min-h-[calc(100svh-130px)]">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-white/80" aria-hidden="true" />
 
-      {/* Main Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5 sm:space-y-8">
-        {/* Mobile-Friendly Pill Badge (Clean single line or auto-wrap without awkward breaks) */}
-        <div className="inline-flex items-center gap-2 bg-[#FAFAF8] border border-black/[0.1] px-3.5 py-1.5 rounded-full shadow-2xs max-w-full">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#04432e] shrink-0" />
-          <span className="font-mono text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-neutral-800 truncate">
-            2-Day Free Campus Trial
-          </span>
-          <span className="hidden sm:inline text-neutral-300">|</span>
-          <span className="hidden sm:inline text-xs text-neutral-600 font-sans">
-            Flexible topic choice · Zero college budget
-          </span>
-        </div>
-
-        {/* Master Headline - Tuned for Mobile Responsiveness */}
-        <div className="space-y-3 sm:space-y-4 max-w-4xl mx-auto">
-          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-sans tracking-tight text-[#04432e] leading-[1.15] font-normal">
-            Placement training for engineering colleges. <br className="hidden sm:inline" />
-            <span className="font-serif italic text-neutral-500">
-              Taught on campus. Free for 2 days.
-            </span>
-          </h1>
-
-          <p className="max-w-2xl mx-auto text-xs sm:text-sm md:text-base text-neutral-600 font-sans font-normal leading-relaxed px-1 sm:px-0">
-            ClosePrep brings contest-grade peer mentorship directly into your college computer labs. We teach for <strong>2 days 100% free</strong> on any domain you choose — DSA, Full-Stack, System Design, or AI/ML. Review student feedback and diagnostic scores before deciding on full-time training.
-          </p>
-        </div>
-
-        {/* Action Controls - Mobile Touch-Friendly */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-4 pt-1 sm:pt-2 w-full sm:w-auto">
-          <a
-            href="#contact"
-            className="group relative bg-[#04432e] hover:bg-[#033423] text-white text-xs font-mono font-medium tracking-wider uppercase px-6 sm:px-8 py-3.5 rounded-full shadow-sm transition-all duration-200 hover:shadow-md inline-flex items-center justify-center gap-2 w-full sm:w-auto"
-          >
-            <span>Book 2-Day Free Trial</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-          </a>
-
-          <a
-            href="#team"
-            className="group bg-white hover:bg-neutral-50 text-neutral-800 border border-black/[0.12] hover:border-black text-xs font-mono font-medium tracking-wider uppercase px-6 sm:px-8 py-3.5 rounded-full transition-all duration-200 inline-flex items-center justify-center gap-2 w-full sm:w-auto"
-          >
-            <span>Meet the 3 Mentors</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-          </a>
-        </div>
-
-        {/* 4 Value Pillars - 2x2 on Mobile, 4 Columns on Desktop */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 pt-4 sm:pt-6 text-left">
-          <div className="bg-[#FAFAF9] border border-black/[0.08] rounded-xl p-3 sm:p-5 space-y-1 shadow-2xs">
-            <span className="font-serif italic text-xl sm:text-2xl text-[#04432e] block leading-tight">
-              2 Days Free
-            </span>
-            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-neutral-500 font-semibold block">
-              100% Free on Campus
-            </span>
-            <p className="font-sans text-[11px] sm:text-xs text-neutral-600 leading-snug sm:leading-relaxed">
-              We teach live in your computer labs with zero financial commitment or paperwork.
-            </p>
+      {/* Floating course notes frame the message, like the reference's study cards. */}
+      <div className="pointer-events-none absolute left-[5%] top-10 hidden h-[310px] w-[310px] xl:block" aria-hidden="true">
+        {courseCards.map((card) => (
+          <div key={card.title} className={`absolute flex h-[216px] w-[146px] flex-col justify-between rounded-[17px] border-[5px] border-white p-4 shadow-[0_10px_24px_rgba(0,0,0,.16)] ${card.className} ${card.color} ${card.text}`}>
+            <span className="font-mono text-[8px] uppercase tracking-[.14em] opacity-70">ClosePrep / Learning path</span>
+            <div>
+              <p className="font-serif text-[21px] leading-[1.05]">{card.title}</p>
+              <p className="mt-2 text-[9px] leading-4 opacity-75">{card.detail}</p>
+            </div>
+            <div className="h-1 rounded-full bg-current opacity-20" />
           </div>
-
-          <div className="bg-[#FAFAF9] border border-black/[0.08] rounded-xl p-3 sm:p-5 space-y-1 shadow-2xs">
-            <span className="font-serif italic text-xl sm:text-2xl text-[#04432e] block leading-tight">
-              Flexible Topic
-            </span>
-            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-neutral-500 font-semibold block">
-              College Choice
-            </span>
-            <p className="font-sans text-[11px] sm:text-xs text-neutral-600 leading-snug sm:leading-relaxed">
-              Pick DSA, System Design, Full-Stack, or AI/ML based on student requirements.
-            </p>
-          </div>
-
-          <div className="bg-[#FAFAF9] border border-black/[0.08] rounded-xl p-3 sm:p-5 space-y-1 shadow-2xs">
-            <span className="font-serif italic text-xl sm:text-2xl text-[#04432e] block leading-tight">
-              Review-First
-            </span>
-            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-neutral-500 font-semibold block">
-              Zero Risk Hiring
-            </span>
-            <p className="font-sans text-[11px] sm:text-xs text-neutral-600 leading-snug sm:leading-relaxed">
-              Review student engagement and test results firsthand before engaging full-time.
-            </p>
-          </div>
-
-          <div className="bg-[#FAFAF9] border border-black/[0.08] rounded-xl p-3 sm:p-5 space-y-1 shadow-2xs">
-            <span className="font-serif italic text-xl sm:text-2xl text-[#04432e] block leading-tight">
-              1,300+ Mentored
-            </span>
-            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-neutral-500 font-semibold block">
-              Top Practitioner Leads
-            </span>
-            <p className="font-sans text-[11px] sm:text-xs text-neutral-600 leading-snug sm:leading-relaxed">
-              Taught by LeetCode Guardian (Rank 2,000) and former Nucleus Tech Leads.
-            </p>
-          </div>
+        ))}
+        <div className="absolute left-[75px] top-[224px] z-10 w-[130px] rotate-[2deg] rounded-[14px] border-[5px] border-white bg-white p-3 shadow-[0_8px_22px_rgba(0,0,0,.15)]">
+          <span className="font-mono text-[8px] uppercase tracking-widest text-slate-400">Your roadmap</span>
+          <div className="mt-3 space-y-2"><div className="h-2 w-16 rounded bg-emerald-200" /><div className="h-2 w-20 rounded bg-blue-100" /><div className="h-2 w-12 rounded bg-amber-100" /></div>
         </div>
       </div>
 
-      {/* Target Companies & Platforms Section - Moving Ticker with Authentic Brand Logo Placeholders */}
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 mt-12 sm:mt-16 pt-8 border-t border-black/[0.08] overflow-hidden">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pb-4 text-center sm:text-left">
-          <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-neutral-500 font-medium">
-            Preparing students for Tier-1 hiring rounds and OA screening at:
-          </span>
-          <span className="font-mono text-[10px] sm:text-[11px] text-[#04432e] font-semibold">
-            Product &amp; High-Scale Engineering Cutoffs
-          </span>
+      <div className="pointer-events-none absolute right-[6%] top-[72px] hidden w-[205px] rotate-[4deg] rounded-[21px] border border-slate-200 bg-white p-5 shadow-[0_8px_24px_rgba(0,0,0,.11)] xl:block" aria-hidden="true">
+        <p className="font-mono text-[8px] uppercase tracking-[.16em] text-slate-400">Learning note · 047</p>
+        <h2 className="mt-3 text-[18px] font-bold leading-5 tracking-tight text-slate-900">Start with the fundamentals</h2>
+        <p className="mt-3 text-[10px] leading-[1.55] text-slate-500">Build strong problem-solving habits, then use them to tackle real interview questions.</p>
+        <div className="mt-4 border-t border-slate-100 pt-3 font-mono text-[8px] text-slate-400">DSA · FOUNDATIONS</div>
+        <div className="absolute -bottom-3 -left-3 flex items-center gap-2 rounded-xl bg-[#171717] px-3 py-2 text-white shadow-lg">
+          <span className="rounded bg-white/15 px-2 py-1 text-[8px]">Study checkpoint</span><span className="text-[11px] font-semibold">01 / 04</span>
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute bottom-[-76px] left-[7%] hidden w-[220px] -rotate-6 rounded-lg border border-slate-200 bg-white p-5 opacity-50 shadow-lg xl:block" aria-hidden="true">
+        <span className="rounded bg-red-600 px-2 py-1 font-mono text-[9px] font-semibold text-white">PRACTICE</span>
+        <p className="mt-4 text-center text-[12px] font-bold text-slate-600">A better way to prepare for coding rounds</p>
+        <div className="mt-4 space-y-1.5 opacity-30"><div className="h-px bg-slate-500" /><div className="h-px bg-slate-500" /><div className="h-px bg-slate-500" /></div>
+      </div>
+      <div className="pointer-events-none absolute bottom-[-82px] right-[7%] hidden w-[220px] rotate-[-9deg] rounded-[20px] border border-slate-200 bg-white p-5 opacity-40 shadow-lg xl:block" aria-hidden="true">
+        <span className="font-mono text-[8px] uppercase tracking-widest text-slate-400">Placement learning map</span>
+        <p className="mt-4 text-[15px] font-semibold leading-5 text-slate-700">From your first concept to interview day</p>
+        <div className="mt-4 flex gap-1"><i className="h-1.5 w-7 rounded bg-emerald-600" /><i className="h-1.5 w-7 rounded bg-emerald-400" /><i className="h-1.5 w-7 rounded bg-amber-300" /><i className="h-1.5 w-7 rounded bg-slate-200" /></div>
+      </div>
+
+      <div className="relative mx-auto flex min-h-[690px] max-w-6xl flex-col items-center justify-center px-5 pb-16 pt-14 text-center sm:px-8 lg:min-h-[calc(100svh-130px)] lg:pt-8">
+        <Link href="/programs" className="inline-flex items-center gap-2 rounded-lg bg-sky-50 px-2.5 py-1.5 text-[10px] font-semibold text-blue-600 sm:text-[11px]">
+          <span>Placement paths</span>
+          <ArrowRight className="h-3 w-3" />
+        </Link>
+
+        <h1 className="mt-7 flex max-w-[1000px] flex-col items-center text-[clamp(2.65rem,7.1vw,5.9rem)] font-medium leading-[.99] tracking-[-.075em] text-[#262626]">
+          <span className="max-w-full text-balance">Everything a beginner needs to know to get placed at</span>
+        </h1>
+
+        <div className="mt-1 text-[clamp(2.65rem,7.1vw,5.9rem)] leading-none text-[#262626]" aria-label="Company logo">
+          <CompanyLogoRotator />
         </div>
 
-        {/* Moving Company Logos Marquee with smooth gradient edge fade */}
-        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] py-2">
-          <div className="animate-marquee-scroll flex gap-3 sm:gap-4 items-center">
-            {[...companyLogos, ...companyLogos].map((company, idx) => (
-              <div
-                key={idx}
-                className="group bg-[#FAFAF8] border border-black/[0.08] hover:border-black/[0.2] rounded-xl p-3 flex items-center gap-3 transition-all duration-200 shrink-0 w-44 sm:w-52 shadow-2xs hover:shadow-xs"
-              >
-                <div className="w-8 h-8 rounded-lg bg-white border border-black/[0.06] flex items-center justify-center shrink-0 shadow-2xs text-neutral-800 group-hover:text-black transition-colors">
-                  {company.svg}
-                </div>
-                <div className="text-left overflow-hidden">
-                  <span className="font-sans font-semibold text-xs sm:text-sm text-neutral-900 tracking-tight block truncate">
-                    {company.name}
-                  </span>
-                  <span className="font-mono text-[9px] sm:text-[10px] text-neutral-500 block truncate">
-                    {company.category}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
+
+        <div className="mt-8 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
+          <Link href="#learning-paths" className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg border border-[#444] bg-[#272727] px-5 text-[13px] font-semibold text-white shadow-[0_3px_0_#aaa] transition hover:-translate-y-0.5 hover:bg-black sm:w-auto">
+            Explore paths <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link href="/for-colleges" className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-slate-950">
+            <PlayCircle className="h-4 w-4" /> For colleges
+          </Link>
         </div>
+
       </div>
     </section>
   );

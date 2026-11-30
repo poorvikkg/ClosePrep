@@ -5,29 +5,24 @@ import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 
 const FAQS = [
   {
-    question: "Why do you teach for 2 days completely for free?",
-    answer:
-      "Most colleges have experienced generic training vendors who deliver slides that leave students unprepared for real product-company hiring rounds. We believe in proving our pedagogical rigor first. After 2 days of live empty-screen coding and direct student engagement, you will know with 100% confidence whether our training moves the needle.",
+    question: "Why is the trial free?",
+    answer: "It lets colleges assess our teaching before choosing a program.",
   },
   {
     question: "Can our college choose which topic is taught during the trial?",
-    answer:
-      "Yes, completely. You can select Data Structures & Algorithms, High-Throughput System Design, Full-Stack Systems, or Applied AI/ML based on your current semester syllabus or the specific placement drives your students are preparing for.",
+    answer: "Yes. Choose DSA, system design, full-stack, or AI/ML.",
   },
   {
     question: "Are there any hidden charges, travel fees, or student fees?",
-    answer:
-      "None. The 2-day trial is 100% free of institutional cost and free for participating students. We do not charge training fees for the trial. It is an opportunity for both sides to evaluate mutual fit.",
+    answer: "No. The two-day trial is free for the college and its students.",
   },
   {
     question: "What lab infrastructure does the college need to provide?",
-    answer:
-      "A standard computer lab with working internet connectivity and a projector or individual screens where students can write code in real time alongside our mentors. No special software installations are required.",
+    answer: "A computer lab, internet access, and a projector. No special software is needed.",
   },
   {
     question: "What happens after the 2-day trial concludes?",
-    answer:
-      "We generate an objective diagnostic benchmark report detailing student attendance, problem-solving completion rates, and feedback surveys. If college leadership and students are impressed with the outcomes, we discuss options for a full-time semester or annual placement partnership.",
+    answer: "We share student feedback and discuss longer programs if there's a fit.",
   },
 ];
 
@@ -52,10 +47,10 @@ export function TrialSection() {
                 Engagement Model
               </span>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl text-[#04432e] tracking-tight font-normal">
-                Review first. Then partner.
+              Try a session. Then decide.
               </h2>
               <p className="text-xs sm:text-sm md:text-base text-neutral-600 font-sans font-normal leading-relaxed max-w-2xl">
-                A simple, zero-risk pathway for engineering colleges to elevate placement outcomes without budgetary guesswork.
+                Start with a free campus trial.
               </p>
             </div>
 

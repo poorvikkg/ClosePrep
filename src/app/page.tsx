@@ -1,7 +1,8 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { HeroSection } from "@/components/home/hero-section";
-import { TopicsSection } from "@/components/home/topics-section";
+import { LearningPathsSection } from "@/components/home/learning-paths-section";
+import { SubjectDirectorySection } from "@/components/home/subject-directory-section";
 import { TeamSection } from "@/components/home/team-section";
 import { TrialSection } from "@/components/home/trial-section";
 import { TrackRecordSection } from "@/components/home/track-record-section";
@@ -13,19 +14,22 @@ export default function HomePage() {
       <SiteHeader />
 
       <main className="flex-1 bg-white">
-        {/* 1. Hero: Editorial headline, floating papers, 2-day trial offer */}
+        {/* Technical course-map hero */}
         <HeroSection />
 
-        {/* 2. Pick Your Path: 4 Physical Folder Tabs for the curriculum domains */}
-        <TopicsSection />
+        {/* Course index */}
+        <LearningPathsSection />
 
-        {/* 3. The 3 Mentors: Poorvik, Prajwal, and Rakshith (Credentials, Portfolio, Work) */}
+        {/* Direct subject links */}
+        <SubjectDirectorySection />
+
+        {/* Mentors */}
         <TeamSection />
 
         {/* 4. Engagement Plans & FAQ: Free 2-Day Trial vs Full-Time & Accordion */}
         <TrialSection />
 
-        {/* 5. Reviews: Fanout-style feedback cards from students & placement heads */}
+        {/* Student and college feedback */}
         <TrackRecordSection />
 
         {/* 6. Book Your 2-Day Free Campus Trial */}

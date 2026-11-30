@@ -96,13 +96,6 @@
     overflow-x: clip;
   }
 
-  /* 80% proportional visual scale on desktop/laptop displays */
-  @media (min-width: 1024px) {
-    html {
-      font-size: 80%;
-    }
-  }
-
   body {
     background-color: var(--bg);
     color: var(--ink-primary);
@@ -271,4 +264,20 @@
 
 .animate-marquee-scroll:hover {
   animation-play-state: paused;
+}
+
+@keyframes company-logo-enter {
+  from { opacity: 0; transform: translateY(0.18em); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.company-logo-enter {
+  animation: company-logo-enter 450ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-scroll,
+  .company-logo-enter {
+    animation: none !important;
+  }
 }
