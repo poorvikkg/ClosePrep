@@ -20,10 +20,10 @@ export function TeamSection() {
               The Instructors
             </span>
             <h2 className="text-2xl sm:text-4xl lg:text-5xl text-[#04432e] tracking-tight font-normal">
-              Directly taught by proven engineers.
+              Meet your instructors.
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-neutral-600 font-sans font-normal leading-relaxed max-w-2xl">
-              We teach live on empty screens without pre-made slides. Our instructors have solved over 4,000 algorithmic problems, held LeetCode Guardian rankings, scaled production software, and led campus coding communities.
+              Engineers and mentors teaching practical software skills.
             </p>
           </div>
 
@@ -31,7 +31,7 @@ export function TeamSection() {
             href="#topics"
             className="group font-mono text-xs font-semibold uppercase tracking-[0.14em] text-black hover:opacity-75 transition-opacity inline-flex items-center gap-2 shrink-0 border-b border-black pb-1 self-start md:self-auto"
           >
-            <span>Review Curriculum Topics</span>
+            <span>View courses</span>
             <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
           </a>
         </div>

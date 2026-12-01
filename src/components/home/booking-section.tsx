@@ -54,11 +54,10 @@ export function BookingSection() {
             Schedule Campus Trial
           </span>
           <h2 className="text-2xl sm:text-5xl lg:text-6xl font-normal text-[#04432e] tracking-tight leading-[1.12]">
-            Book your 2-day <br className="hidden sm:inline" />
-            <span className="font-serif italic text-neutral-500">free campus trial.</span>
+            Book a <span className="font-serif italic text-neutral-500">free campus trial.</span>
           </h2>
           <p className="text-xs sm:text-sm md:text-base text-neutral-600 font-sans font-normal leading-relaxed max-w-xl mx-auto pt-1 px-1 sm:px-0">
-            Pick any topic. We visit your college computer labs and teach for 2 days 100% free of charge. Review the impact with your students, then decide on full-time placement training.
+            Choose a topic and request a free, 2-day campus trial.
           </p>
         </div>
 
@@ -76,7 +75,7 @@ export function BookingSection() {
                     Trial Request Received
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed font-sans font-normal">
-                    Thank you, {coordinatorName || "Professor"}. We have received your 2-day free trial request for <strong>{collegeName || "your college"}</strong>. One of our 3 mentors will contact you within 24 hours to coordinate the dates.
+                    Thanks, {coordinatorName || "Professor"}. We’ll contact {collegeName || "your college"} to coordinate dates.
                   </p>
                   <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row items-center justify-center gap-2.5 font-mono text-xs">
                     <a

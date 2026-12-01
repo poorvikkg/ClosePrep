@@ -70,10 +70,10 @@ export function TrackRecordSection() {
               Student &amp; College Feedback
             </span>
             <h2 className="text-2xl sm:text-4xl lg:text-5xl text-[#04432e] tracking-tight font-normal">
-              Students and colleges love ClosePrep.
+              Feedback from students and colleges.
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-neutral-600 font-sans font-normal leading-relaxed max-w-2xl">
-              Over 1,300 students mentored across collegiate coding communities, competitive programming circles, and on-campus workshops.
+              Stories from learners and campus workshops.
             </p>
           </div>
 
