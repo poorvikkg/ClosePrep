@@ -1,9 +1,14 @@
 "use client";
 
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, CheckCircle2, Quote } from "lucide-react";
+
+type ReviewAudience = "all" | "student" | "college";
 
 const REVIEWS = [
   {
+    id: "adithya",
+    audience: "student" as const,
     author: "Adithya K.",
     role: "Placed at Product MNC (22 LPA)",
     handle: "CSE 2025 Batch",
@@ -12,6 +17,8 @@ const REVIEWS = [
     metric: "Cleared 4 rounds of OA screening",
   },
   {
+    id: "narayana",
+    audience: "college" as const,
     author: "Prof. K. Narayana",
     role: "Head of Training & Placement",
     handle: "Engineering College Campus",
@@ -20,6 +27,8 @@ const REVIEWS = [
     metric: "180+ students attended across 2 days",
   },
   {
+    id: "neha",
+    audience: "student" as const,
     author: "Neha S.",
     role: "Pre-Final Year CS Student",
     handle: "Nucleus Alumni",
@@ -28,6 +37,8 @@ const REVIEWS = [
     metric: "Built distributed URL shortener live",
   },
   {
+    id: "rohith",
+    audience: "student" as const,
     author: "Rohith M.",
     role: "Full-Stack SDE Intern",
     handle: "Placement Batch 2025",
@@ -36,6 +47,8 @@ const REVIEWS = [
     metric: "Mentored in Nucleus Dev Cohort",
   },
   {
+    id: "siddharth",
+    audience: "student" as const,
     author: "Siddharth V.",
     role: "Final Year Student · LeetCode 1,850",
     handle: "Competitive Programming Cohort",
@@ -44,6 +57,8 @@ const REVIEWS = [
     metric: "Solved 12 Hard problems post-trial",
   },
   {
+    id: "ananya",
+    audience: "college" as const,
     author: "Dr. Ananya Rao",
     role: "Department Coordinator, CSE",
     handle: "Engineering College",
@@ -54,90 +69,171 @@ const REVIEWS = [
 ];
 
 export function TrackRecordSection() {
-  return (
-    <section id="reviews" className="relative bg-[#FAFAF8] py-12 sm:py-20 lg:py-28 border-b border-black/[0.08] overflow-hidden">
-      {/* Background delicate grid */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-grid-editorial opacity-25 mask-radial-gentle"
-        aria-hidden="true"
-      />
+  const [filter, setFilter] = useState<ReviewAudience>("all");
+  const [spotlightId, setSpotlightId] = useState<string>("narayana");
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 space-y-10 sm:space-y-16">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-black/[0.08]">
-          <div className="space-y-2 sm:space-y-3 max-w-3xl">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 block">
+  const visibleReviews =
+    filter === "all"
+      ? REVIEWS
+      : REVIEWS.filter((r) => r.audience === filter);
+
+  return (
+    <section
+      id="reviews"
+      className="relative overflow-hidden border-b border-[#04432e]/10 bg-white py-11 sm:py-18 lg:py-24"
+    >
+      <div className="relative mx-auto max-w-7xl space-y-10 px-4 sm:px-8 lg:px-14">
+        {/* Header + Interactive Filter */}
+        <div className="flex flex-col justify-between gap-5 border-b border-[#04432e]/10 pb-6 lg:flex-row lg:items-end">
+          <div className="max-w-3xl space-y-2">
+            <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#04432e]/70">
               Student &amp; College Feedback
             </span>
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl text-[#04432e] tracking-tight font-normal">
-              Feedback from students and colleges.
+            <h2 className="text-3xl font-semibold tracking-tight text-[#111a16] sm:text-4xl lg:text-5xl">
+              Feedback from students{" "}
+              <span className="font-serif font-normal italic text-[#04432e]">
+                and colleges.
+              </span>
             </h2>
-            <p className="text-xs sm:text-sm md:text-base text-neutral-600 font-sans font-normal leading-relaxed max-w-2xl">
-              Stories from learners and campus workshops.
+            <p className="max-w-2xl text-sm leading-relaxed text-neutral-600 sm:text-base">
+              Stories from learners and campus workshops. Click any card to highlight.
             </p>
           </div>
 
-          <a
-            href="#contact"
-            className="group font-mono text-xs font-semibold uppercase tracking-[0.14em] text-black hover:opacity-75 transition-opacity inline-flex items-center gap-2 shrink-0 border-b border-black pb-1 self-start md:self-auto"
-          >
-            <span>Book Your Free Trial</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2">
+            {(
+              [
+                { id: "all", label: "All (6)" },
+                { id: "student", label: "Students (4)" },
+                { id: "college", label: "Colleges (2)" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id)}
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-colors ${
+                  filter === tab.id
+                    ? "bg-[#04432e] text-white"
+                    : "border border-[#04432e]/15 bg-[#fcfcfa] text-neutral-600 hover:border-[#04432e]/40 hover:text-[#04432e]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+            <a
+              href="#contact"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#04432e]/15 bg-[#eff4f1] px-4 py-1.5 font-mono text-xs font-semibold text-[#04432e] transition-colors hover:bg-[#04432e] hover:text-white"
+            >
+              Book Trial <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
 
-        {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
-          {REVIEWS.map((review, idx) => (
-            <div
-              key={idx}
-              className="bg-white border border-black/[0.08] rounded-2xl p-4 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-col justify-between space-y-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <div className="space-y-3">
-                {/* Author Info */}
-                <div className="flex items-center justify-between pb-3 border-b border-black/[0.05]">
-                  <div className="flex items-center gap-2.5 sm:gap-3">
-                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#04432e]/10 border border-[#04432e]/20 text-[#04432e] font-mono font-bold text-xs flex items-center justify-center shrink-0">
-                      {review.author.charAt(0)}
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-sans font-semibold text-xs sm:text-sm text-neutral-900">
-                          {review.author}
-                        </span>
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#04432e]" />
+        {/* Interactive Click-to-Spotlight Grid (Horizontal Swipe on Mobile) */}
+        <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3">
+          {visibleReviews.map((review) => {
+            const isSpotlight = review.id === spotlightId;
+            return (
+              <button
+                key={review.id}
+                type="button"
+                onClick={() => setSpotlightId(review.id)}
+                aria-pressed={isSpotlight}
+                className={`luxury-card flex min-w-[85%] snap-center cursor-pointer flex-col justify-between rounded-2xl border p-5 text-left transition-all sm:min-w-[65%] sm:p-6 md:min-w-0 ${
+                  isSpotlight
+                    ? "border-[#04432e] bg-[#04432e] text-white shadow-[0_20px_44px_-18px_rgba(4,67,46,0.5)]"
+                    : "border-[#04432e]/10 bg-[#fcfcfa] text-[#111a16] hover:bg-white"
+                }`}
+              >
+                <div>
+                  <div
+                    className={`flex items-center justify-between gap-3 border-b pb-4 ${
+                      isSpotlight ? "border-white/15" : "border-[#04432e]/8"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
+                          isSpotlight
+                            ? "bg-white/15 text-white"
+                            : "bg-[#04432e] text-white"
+                        }`}
+                      >
+                        {review.author.charAt(0)}
                       </div>
-                      <span className="font-mono text-[10px] text-neutral-500 block">
-                        {review.handle}
-                      </span>
+                      <div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-sm font-semibold">
+                            {review.author}
+                          </span>
+                          <CheckCircle2
+                            className={`h-3.5 w-3.5 ${
+                              isSpotlight ? "text-emerald-300" : "text-[#04432e]"
+                            }`}
+                          />
+                        </div>
+                        <span
+                          className={`block font-mono text-[10px] ${
+                            isSpotlight ? "text-emerald-100/75" : "text-neutral-500"
+                          }`}
+                        >
+                          {review.handle}
+                        </span>
+                      </div>
                     </div>
+
+                    <Quote
+                      className={`h-4 w-4 shrink-0 ${
+                        isSpotlight ? "text-emerald-200/40" : "text-[#04432e]/25"
+                      }`}
+                    />
                   </div>
 
-                  <span className="font-mono text-[9px] sm:text-[10px] bg-neutral-100 text-neutral-600 px-2 py-0.5 rounded font-medium">
-                    Verified
+                  <div
+                    className={`mt-4 inline-block rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold ${
+                      isSpotlight
+                        ? "bg-white/15 text-emerald-100"
+                        : "bg-[#eff4f1] text-[#04432e]"
+                    }`}
+                  >
+                    {review.topic}
+                  </div>
+
+                  <p
+                    className={`mt-3 text-sm leading-relaxed ${
+                      isSpotlight ? "text-emerald-50/95" : "text-neutral-700"
+                    }`}
+                  >
+                    &ldquo;{review.body}&rdquo;
+                  </p>
+                </div>
+
+                <div
+                  className={`mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-4 font-mono text-[10px] ${
+                    isSpotlight ? "border-white/15" : "border-[#04432e]/8"
+                  }`}
+                >
+                  <span
+                    className={`font-medium ${
+                      isSpotlight ? "text-emerald-100/80" : "text-neutral-600"
+                    }`}
+                  >
+                    {review.role}
+                  </span>
+                  <span
+                    className={`rounded-md px-2 py-0.5 font-semibold ${
+                      isSpotlight
+                        ? "bg-white/15 text-white"
+                        : "bg-[#eff4f1] text-[#04432e]"
+                    }`}
+                  >
+                    {review.metric}
                   </span>
                 </div>
-
-                {/* Topic Tag */}
-                <div className="font-mono text-[10px] text-[#04432e] font-semibold bg-[#04432e]/5 px-2.5 py-1 rounded-md inline-block">
-                  {review.topic}
-                </div>
-
-                {/* Body Text */}
-                <p className="font-sans text-xs sm:text-[13px] text-neutral-700 leading-relaxed">
-                  &ldquo;{review.body}&rdquo;
-                </p>
-              </div>
-
-              {/* Metric Footer */}
-              <div className="pt-3 border-t border-black/[0.05] flex items-center justify-between font-mono text-[9px] sm:text-[10px] text-neutral-500">
-                <span className="font-medium text-neutral-800">{review.role}</span>
-                <span className="text-[#04432e] bg-[#04432e]/5 px-2 py-0.5 rounded font-medium">
-                  {review.metric}
-                </span>
-              </div>
-            </div>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

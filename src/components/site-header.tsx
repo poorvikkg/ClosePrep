@@ -1,46 +1,122 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Search } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { Logo } from "@/components/logo";
+
+const NAV_LINKS = [
+  { label: "Learning Paths", href: "/#learning-paths" },
+  { label: "Topics", href: "/#subjects" },
+  { label: "Mentors", href: "/#team" },
+  { label: "For Colleges", href: "/for-colleges" },
+  { label: "Reviews", href: "/#reviews" },
+];
 
 export function SiteHeader() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
-    <header className="relative z-20 bg-white">
-      <div className="relative flex h-9 items-center justify-center overflow-hidden bg-[#111] px-4 text-center text-[11px] font-semibold text-white sm:h-10 sm:text-sm">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-[linear-gradient(105deg,#65d36e,#46b5e8,#9847ef,#f14277)] opacity-90 blur-md" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-[linear-gradient(255deg,#63d78a,#37b8dc,#a341f2,#fa493e)] opacity-90 blur-md" />
-        <span className="relative">Your placement roadmap starts here</span>
-        <Link href="#learning-paths" className="relative ml-2 bg-[#1756ff] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide sm:ml-3 sm:text-xs">Explore the map</Link>
+    <header className="sticky top-0 z-40 w-full">
+      {/* Slim announcement bar */}
+      <div className="bg-[#04432e] px-3 py-1.5 text-center text-[10px] text-white/90 sm:px-4 sm:py-2 sm:text-xs">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5">
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300" aria-hidden="true" />
+            <span className="sm:hidden">2-day free campus workshop</span>
+            <span className="hidden sm:inline">Placement prep, made easier to navigate — 2-day free campus workshop</span>
+          </span>
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-emerald-200 underline decoration-emerald-300/40 underline-offset-4 transition-colors hover:text-white sm:text-[11px]"
+          >
+            Book free trial <ArrowRight className="h-3 w-3" />
+          </Link>
+        </div>
       </div>
 
-      <div className="flex h-9 items-center justify-center border-b border-sky-100 bg-sky-50 px-4 text-[10px] text-slate-700 sm:h-10 sm:text-xs">
-        <span className="mr-2 rounded bg-red-600 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">Live</span>
-        <span className="font-semibold">Placement prep, made easier to navigate</span>
-        <Link href="/programs" className="ml-2 hidden items-center gap-1 text-blue-600 sm:inline-flex">Browse the course index <ArrowRight className="h-3 w-3" /></Link>
-      </div>
-
-      <nav aria-label="Main navigation" className="border-b border-black/[0.07] bg-[#fafafa]">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-5 px-4 sm:px-7">
-          <Link href="/" className="flex shrink-0 items-center gap-2 text-slate-900" aria-label="ClosePrep home">
-            <span aria-hidden="true" className="grid h-7 w-7 grid-cols-2 gap-0.5 rotate-[-8deg]">
-              <i className="rounded-sm border border-current" /><i className="mt-1 rounded-sm border border-current" /><i className="-mt-1 rounded-sm border border-current" /><i className="rounded-sm border border-current" />
-            </span>
-            <span className="font-mono text-[17px] font-semibold tracking-tight">closeprep</span>
-            <span className="rounded-full bg-slate-900 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white">Learn</span>
+      {/* Main sticky navbar */}
+      <nav
+        aria-label="Main navigation"
+        className="border-b border-[#04432e]/10 bg-white/85 backdrop-blur-md"
+      >
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:gap-4 sm:px-8 lg:px-14">
+          <Link
+            href="/"
+            className="shrink-0 transition-opacity hover:opacity-85"
+            aria-label="ClosePrep home"
+          >
+            <Logo />
           </Link>
 
-          <div className="hidden items-center gap-6 text-[12px] font-medium text-slate-700 md:flex">
-            <Link href="#learning-paths" className="inline-flex items-center gap-1 hover:text-black">Learning <ChevronDown className="h-3 w-3" /></Link>
-            <Link href="/programs" className="hover:text-black">Programs</Link>
-            <Link href="#subjects" className="hover:text-black">Subjects</Link>
-            <Link href="#team" className="hover:text-black">Mentors</Link>
-            <Link href="/for-colleges" className="hover:text-black">For colleges</Link>
+          <div className="hidden items-center gap-7 text-sm font-medium text-neutral-600 md:flex">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="transition-colors hover:text-[#04432e]"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <Link href="/programs" className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-[11px] font-semibold text-slate-800 hover:border-slate-400 sm:inline-flex">Course index <ArrowRight className="h-3 w-3" /></Link>
-            <Link href="/programs" aria-label="Search courses" className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-slate-400"><Search className="h-4 w-4" /></Link>
-            <Link href="/programs" className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-800 shadow-[0_2px_0_#d1d5db] hover:bg-slate-50">Get started</Link>
+            <Link
+              href="/programs"
+              className="hidden items-center gap-1.5 rounded-full border border-[#04432e]/15 bg-white px-4 py-2 text-xs font-semibold text-[#04432e] transition-colors hover:border-[#04432e]/40 hover:bg-[#eff4f1] sm:inline-flex"
+            >
+              Course Index
+            </Link>
+            <Link
+              href="/#contact"
+              className="inline-flex min-h-9 items-center gap-1 rounded-full bg-[#04432e] px-3 py-1.5 text-[11px] font-semibold text-white shadow-xs transition-all hover:bg-[#033222] sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs"
+            >
+              Get Started <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#04432e]/15 bg-white text-[#04432e] md:hidden"
+            >
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile menu drawer */}
+        {mobileOpen && (
+          <div className="border-t border-[#04432e]/10 bg-white px-4 py-4 shadow-lg md:hidden">
+            <div className="flex flex-col space-y-1">
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-[#eff4f1] hover:text-[#04432e]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href="/programs"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium text-[#04432e] transition-colors hover:bg-[#eff4f1]"
+              >
+                All Programs
+              </Link>
+              <Link
+                href="/#contact"
+                onClick={() => setMobileOpen(false)}
+                className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#04432e] px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                Book 2-Day Free Trial <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        )}
       </nav>
     </header>
   );

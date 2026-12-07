@@ -35,7 +35,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#ffffff",
+  themeColor: "#fcfcfa",
   colorScheme: "light",
 };
 
@@ -46,7 +46,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="font-sans min-h-full flex flex-col bg-white text-[#171717]">
+      <body className="font-sans min-h-full flex flex-col bg-[#fcfcfa] text-[#111a16]">
         {children}
       </body>
     </html>

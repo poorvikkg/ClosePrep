@@ -17,7 +17,6 @@ export function ImagePlaceholder({
   aspect = "16/9",
   caption,
   className = "",
-  showBlueprintOverlay = true,
 }: ImagePlaceholderProps) {
   const aspectClass = {
     "16/9": "aspect-[16/9]",
@@ -73,7 +72,7 @@ export function ImagePlaceholder({
               {label}
             </span>
             <span className="font-mono text-[11px] text-neutral-400 uppercase tracking-widest block">
-              // HIGH-FIDELITY CAMPUS LAB CAPTURE
+              {"// HIGH-FIDELITY CAMPUS LAB CAPTURE"}
             </span>
           </div>
         </div>

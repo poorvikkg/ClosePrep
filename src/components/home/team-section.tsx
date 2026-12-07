@@ -1,174 +1,230 @@
 "use client";
 
-import { ArrowUpRight, CheckCircle2, Globe, BookOpen, Layers, Award, Terminal, Code2, Cpu } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, CheckCircle2, Globe } from "lucide-react";
 import { FOUNDERS } from "@/lib/founders";
 
+const CRISP_SUMMARIES: Record<
+  string,
+  { badge: string; headline: string; teaches: string[] }
+> = {
+  poorvik: {
+    badge: "DSA & Algorithms",
+    headline: "National CP Winner · LeetCode Guardian (Global 2,000)",
+    teaches: ["Graphs & DP", "OA Speed Tactics", "Backend & DBs"],
+  },
+  prajwal: {
+    badge: "AI/ML & Architecture",
+    headline: "National Hackathon Winner · Former Nucleus Tech Lead",
+    teaches: ["System Design", "Applied AI & RAG", "Distributed Scale"],
+  },
+  rakshith: {
+    badge: "Linux & Full-Stack",
+    headline: "National Hackathon Winner · Former Nucleus Dev Lead",
+    teaches: ["Full-Stack Web", "Linux & OS", "3D & Systems"],
+  },
+};
+
+type CardTab = "stats" | "teaches" | "work";
+
 export function TeamSection() {
+  const [cardTabs, setCardTabs] = useState<Record<string, CardTab>>({});
+
+  const getTab = (id: string): CardTab => cardTabs[id] ?? "stats";
+  const setTab = (id: string, tab: CardTab) =>
+    setCardTabs((prev) => ({ ...prev, [id]: tab }));
+
   return (
-    <section id="team" className="relative bg-white py-12 sm:py-20 lg:py-28 border-b border-black/[0.08] overflow-hidden">
-      {/* Background delicate grid */}
+    <section
+      id="team"
+      className="relative overflow-hidden border-b border-[#04432e]/10 bg-white py-11 sm:py-18 lg:py-24"
+    >
       <div
         className="pointer-events-none absolute inset-0 bg-dots-editorial opacity-25 mask-radial-gentle"
         aria-hidden="true"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 space-y-10 sm:space-y-16">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-black/[0.08]">
-          <div className="space-y-2 sm:space-y-3 max-w-3xl">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 block">
+      <div className="relative mx-auto max-w-7xl space-y-10 px-4 sm:px-8 lg:px-14">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-4 border-b border-[#04432e]/10 pb-6 md:flex-row md:items-end">
+          <div className="max-w-2xl space-y-2">
+            <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#04432e]/70">
               The Instructors
             </span>
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl text-[#04432e] tracking-tight font-normal">
-              Meet your instructors.
+            <h2 className="text-3xl font-semibold tracking-tight text-[#111a16] sm:text-4xl lg:text-5xl">
+              Meet your{" "}
+              <span className="font-serif font-normal italic text-[#04432e]">
+                instructors.
+              </span>
             </h2>
-            <p className="text-xs sm:text-sm md:text-base text-neutral-600 font-sans font-normal leading-relaxed max-w-2xl">
+            <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
               Engineers and mentors teaching practical software skills.
             </p>
           </div>
 
-          <a
-            href="#topics"
-            className="group font-mono text-xs font-semibold uppercase tracking-[0.14em] text-black hover:opacity-75 transition-opacity inline-flex items-center gap-2 shrink-0 border-b border-black pb-1 self-start md:self-auto"
+          <Link
+            href="/programs"
+            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#04432e]/15 bg-[#fcfcfa] px-4 py-2 font-mono text-xs font-semibold text-[#04432e] transition-colors hover:border-[#04432e]/40 hover:bg-[#eff4f1] md:self-auto"
           >
-            <span>View courses</span>
-            <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
-          </a>
+            View courses <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
-        {/* 3 Detailed Mentor Cards with High-Impact Badges & Proof Points */}
-        <div className="space-y-8 sm:space-y-12">
-          {FOUNDERS.map((founder, idx) => (
-            <div
-              key={founder.id}
-              className="relative bg-[#FAFAF8] border border-black/[0.1] rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-[0_2px_16px_rgba(0,0,0,0.02)] overflow-hidden transition-all duration-200 hover:shadow-md"
-            >
-              <div className="space-y-6 sm:space-y-8">
-                {/* Header Row: Domain Pillar Tag, Name, Role Tag, External Portfolio */}
-                <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6 border-b border-black/[0.08]">
-                  <div className="space-y-2">
-                    <div className="inline-flex items-center gap-2 bg-[#04432e]/10 border border-[#04432e]/20 text-[#04432e] px-3 py-1 rounded-full">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#04432e]" />
-                      <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
-                        {founder.domainTag}
-                      </span>
-                    </div>
+        {/* 3 Crisp Interactive Mentor Cards */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {FOUNDERS.map((founder, idx) => {
+            const crisp = CRISP_SUMMARIES[founder.id];
+            const activeTab = getTab(founder.id);
+            const initials = founder.name
+              .split(" ")
+              .slice(0, 2)
+              .map((part) => part.charAt(0))
+              .join("");
 
-                    <div className="flex flex-wrap items-baseline gap-2.5 pt-1">
-                      <h3 className="font-sans font-semibold text-2xl sm:text-3xl text-neutral-900 tracking-tight">
+            return (
+              <article
+                key={founder.id}
+                className="luxury-card flex flex-col justify-between rounded-3xl border border-[#04432e]/12 bg-[#fcfcfa] p-5 hover:bg-white sm:p-7"
+              >
+                <div>
+                  {/* Top Row: Avatar + Domain Pill */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#04432e] font-mono text-sm font-bold text-white shadow-xs">
+                      {initials}
+                    </div>
+                    <span className="rounded-full border border-[#04432e]/15 bg-[#eff4f1] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#04432e]">
+                      {crisp?.badge ?? founder.role}
+                    </span>
+                  </div>
+
+                  {/* Name & 1-line Credential */}
+                  <div className="mt-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-2xl font-semibold tracking-tight text-[#111a16]">
                         {founder.name}
                       </h3>
-                      <span className="font-mono text-[11px] text-neutral-500">
-                        {founder.role}
+                      <span className="font-mono text-[11px] text-neutral-400">
+                        0{idx + 1}
                       </span>
                     </div>
-
-                    <p className="font-mono text-xs text-neutral-600 font-medium">
-                      {founder.title}
+                    <p className="mt-1 font-mono text-xs font-medium text-[#04432e]">
+                      {founder.role}
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-neutral-600">
+                      {crisp?.headline ?? founder.title}
                     </p>
                   </div>
 
-                  {/* Portfolio Link if available */}
+                  {/* Interactive Mini-Tabs inside Card */}
+                  <div
+                    className="mt-5 grid grid-cols-3 gap-1 rounded-xl border border-[#04432e]/10 bg-white p-1"
+                    role="tablist"
+                    aria-label={`${founder.name} profile views`}
+                  >
+                    {(
+                      [
+                        { id: "stats", label: "Stats" },
+                        { id: "teaches", label: "Teaches" },
+                        { id: "work", label: "Highlights" },
+                      ] as const
+                    ).map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={activeTab === tab.id}
+                        onClick={() => setTab(founder.id, tab.id)}
+                        className={`cursor-pointer rounded-lg py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider transition-all ${
+                          activeTab === tab.id
+                            ? "bg-[#04432e] text-white shadow-2xs"
+                            : "text-neutral-500 hover:text-[#04432e]"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Tab Content */}
+                  {activeTab === "stats" && (
+                    <div className="mt-4 space-y-4">
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {founder.keyStats.map((stat) => (
+                          <div
+                            key={stat.label}
+                            className="rounded-2xl border border-[#04432e]/8 bg-white p-3.5"
+                          >
+                            <span className="block font-serif text-xl italic leading-tight text-[#04432e] sm:text-2xl">
+                              {stat.value}
+                            </span>
+                            <span className="mt-1 block font-mono text-[10px] uppercase leading-snug tracking-wider text-neutral-500">
+                              {stat.label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {(crisp?.teaches ?? []).map((item) => (
+                          <span
+                            key={item}
+                            className="rounded-full border border-[#04432e]/10 bg-white px-2.5 py-1 font-mono text-[10px] font-medium text-neutral-700"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === "teaches" && (
+                    <ul className="mt-4 space-y-2.5 rounded-2xl border border-[#04432e]/8 bg-white p-4 text-xs leading-relaxed text-neutral-700">
+                      {founder.topicsTaught.map((topic) => (
+                        <li key={topic} className="flex items-start gap-2">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#04432e]" />
+                          <span>{topic}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {activeTab === "work" && (
+                    <ul className="mt-4 space-y-2.5 rounded-2xl border border-[#04432e]/8 bg-white p-4 text-xs leading-relaxed text-neutral-700">
+                      {founder.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#04432e]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {/* Card Footer */}
+                <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#04432e]/10 pt-4">
+                  <Link
+                    href="/#contact"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#04432e] hover:underline"
+                  >
+                    Book session <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+
                   {founder.portfolioUrl && (
                     <a
                       href={founder.portfolioUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-xs text-[#04432e] hover:underline font-semibold bg-white border border-black/[0.1] hover:border-black px-4 py-2 rounded-full shrink-0 shadow-2xs transition-colors self-start lg:self-auto"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-neutral-500 transition-colors hover:text-[#04432e]"
                     >
-                      <Globe className="w-3.5 h-3.5 text-[#04432e]" />
-                      <span>Verified Portfolio: {founder.portfolioUrl.replace("https://", "")}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <Globe className="h-3.5 w-3.5" />
+                      <span>{founder.portfolioUrl.replace("https://", "")}</span>
+                      <ArrowUpRight className="h-3 w-3" />
                     </a>
                   )}
                 </div>
-
-                {/* Key Achievements Grid (4 Proof Cards) */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
-                  {founder.keyStats.map((stat, sIdx) => (
-                    <div
-                      key={sIdx}
-                      className="bg-white border border-black/[0.06] rounded-xl p-3 sm:p-4 shadow-2xs space-y-0.5"
-                    >
-                      <span className="font-serif italic text-xl sm:text-2xl text-[#04432e] block leading-tight">
-                        {stat.value}
-                      </span>
-                      <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-500 block truncate">
-                        {stat.label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Bio Section */}
-                <div className="space-y-2">
-                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-neutral-500 font-semibold block">
-                    Pedagogical Background &amp; Track Record:
-                  </span>
-                  <p className="text-xs sm:text-sm md:text-base text-neutral-700 leading-relaxed font-sans">
-                    {founder.bio}
-                  </p>
-                </div>
-
-                {/* Key Accomplishments Highlights */}
-                <div className="bg-white border border-black/[0.06] rounded-xl p-4 sm:p-5 space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Award className="w-4 h-4 text-[#04432e]" />
-                    <span className="font-mono text-xs uppercase tracking-wider text-neutral-800 font-bold">
-                      Key Highlights &amp; Verified Achievements
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-sans text-neutral-700">
-                    {founder.highlights.map((highlight, hIdx) => (
-                      <div key={hIdx} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#04432e] shrink-0 mt-0.5" />
-                        <span>{highlight}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Two-Column Ledger: Topics Taught vs Previous Work */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 pt-2">
-                  {/* Left Column: Topics Taught */}
-                  <div className="bg-white border border-black/[0.05] rounded-xl p-4 space-y-2.5">
-                    <div className="flex items-center gap-2">
-                      <BookOpen className="w-4 h-4 text-[#04432e]" />
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-700 font-semibold">
-                        Curriculum Led by {founder.name.split(" ")[0]}
-                      </span>
-                    </div>
-                    <ul className="space-y-2 text-xs sm:text-sm font-sans text-neutral-700">
-                      {founder.topicsTaught.map((topic, tIdx) => (
-                        <li key={tIdx} className="flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#04432e] shrink-0 mt-2" />
-                          <span>{topic}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Right Column: Previous Engineering Work */}
-                  <div className="bg-white border border-black/[0.05] rounded-xl p-4 space-y-2.5">
-                    <div className="flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-[#04432e]" />
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-700 font-semibold">
-                        Previous Work &amp; Leadership
-                      </span>
-                    </div>
-                    <ul className="space-y-2 text-xs sm:text-sm font-sans text-neutral-700">
-                      {founder.previousWork.map((work, wIdx) => (
-                        <li key={wIdx} className="flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#04432e] shrink-0 mt-2" />
-                          <span>{work}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

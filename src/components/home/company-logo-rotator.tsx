@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 const COMPANIES = [
   { name: "Google", asset: "/brands/google.svg", color: "#4285f4" },
-  { name: "Microsoft", color: "#5e5e5e" },
+  { name: "Microsoft", color: "#4a4a4a" },
   { name: "TCS", asset: "/brands/tcs.svg", color: "#0067b1", wordmarkOnly: true },
   { name: "Accenture", asset: "/brands/accenture.svg", color: "#a100ff" },
   { name: "IBM", color: "#1f70c1" },
@@ -32,23 +32,52 @@ export function CompanyLogoRotator() {
   const company = COMPANIES[index];
 
   return (
-    <span className="mapped-hero-company-slot inline-flex w-[195px] items-center justify-center whitespace-nowrap align-baseline text-[24px] tracking-[-.075em]" aria-live="polite" aria-atomic="true" aria-label={company.name}>
-      <span key={company.name} className="mapped-hero-company company-logo-enter inline-flex items-center gap-[.16em]" style={{ color: company.color }}>
+    <div
+      className="inline-flex min-h-[58px] min-w-[200px] max-w-full items-center justify-center rounded-2xl border border-[#04432e]/15 bg-white px-5 py-2.5 shadow-[0_14px_34px_-14px_rgba(4,67,46,0.2)] sm:min-h-[76px] sm:min-w-[280px] sm:px-8 sm:py-3"
+      aria-live="polite"
+      aria-atomic="true"
+      aria-label={company.name}
+    >
+      <span
+        key={company.name}
+        className="company-logo-enter inline-flex items-center gap-3 text-2xl sm:text-4xl"
+        style={{ color: company.color }}
+      >
         {"asset" in company ? (
-          <span aria-hidden="true" className="mapped-hero-logo-plate mapped-hero-logo-plate-light inline-grid h-[54px] w-[54px] shrink-0 place-items-center rounded-[5px] border border-black/[.08] bg-white p-[5px] shadow-sm">
-            <Image src={company.asset} alt="" width={54} height={54} className="h-full w-full object-contain" />
+          <span
+            aria-hidden="true"
+            className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#fcfcfa] p-1 sm:h-11 sm:w-11"
+          >
+            <Image
+              src={company.asset}
+              alt=""
+              width={44}
+              height={44}
+              className="h-full w-full object-contain"
+            />
           </span>
         ) : company.name === "Microsoft" ? (
-          <span aria-hidden="true" className="mapped-hero-logo-plate mapped-hero-logo-plate-light grid h-[54px] w-[54px] shrink-0 grid-cols-2 grid-rows-2 gap-[2px] rounded-[5px] border border-black/[.08] bg-white p-[5px] shadow-sm">
-            <i className="bg-[#f25022]" /><i className="bg-[#7fba00]" /><i className="bg-[#00a4ef]" /><i className="bg-[#ffb900]" />
+          <span
+            aria-hidden="true"
+            className="grid h-8 w-8 shrink-0 grid-cols-2 grid-rows-2 gap-[3px] rounded-md bg-white p-0.5 sm:h-10 sm:w-10"
+          >
+            <i className="bg-[#f25022]" />
+            <i className="bg-[#7fba00]" />
+            <i className="bg-[#00a4ef]" />
+            <i className="bg-[#ffb900]" />
           </span>
         ) : null}
+
         {"wordmarkOnly" in company && company.wordmarkOnly ? null : (
-          <span className={`font-semibold ${company.name === "IBM" ? "font-mono font-bold tracking-[-.12em]" : ""} ${company.name === "Amazon" ? "font-sans font-bold tracking-[-.06em]" : ""} ${company.name === "Adobe" ? "font-sans font-semibold tracking-[-.05em]" : ""}`}>
+          <span
+            className={`font-semibold tracking-tight ${
+              company.name === "IBM" ? "font-mono font-bold tracking-tighter" : ""
+            }`}
+          >
             {company.name}
           </span>
         )}
       </span>
-    </span>
+    </div>
   );
 }

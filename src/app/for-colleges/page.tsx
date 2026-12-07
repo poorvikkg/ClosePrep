@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ForCollegesPlanner } from "@/components/colleges/for-colleges-planner";
 import { TrialSection } from "@/components/home/trial-section";
 import { TeamSection } from "@/components/home/team-section";
 import { BookingSection } from "@/components/home/booking-section";
@@ -15,7 +16,8 @@ export default function ForCollegesPage() {
   return (
     <>
       <SiteHeader />
-      <main className="min-h-screen bg-white">
+      <main className="min-h-screen bg-[#fcfcfa]">
+        <ForCollegesPlanner />
         <TrialSection />
         <TeamSection />
         <BookingSection />

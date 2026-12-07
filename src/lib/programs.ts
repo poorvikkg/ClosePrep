@@ -16,7 +16,7 @@ export const TRAINING_TOPICS: TrainingTopic[] = [
     number: "01",
     title: "Data Structures & Algorithms",
     leadInstructor: "Poorvik K.G.",
-    instructorRole: "LeetCode Guardian · 4,000+ Problems Solved",
+    instructorRole: "National CP Winner · LeetCode Guardian · 4,000+ Solved",
     summary:
       "Contest-grade algorithmic problem solving designed to clear product company Online Assessments (OAs) and technical screening rounds.",
     trialCoverage:
@@ -30,7 +30,7 @@ export const TRAINING_TOPICS: TrainingTopic[] = [
     number: "02",
     title: "High-Scale System Design",
     leadInstructor: "Prajwal Gaonkar",
-    instructorRole: "Former Technical Lead, Nucleus · Systems Scaler",
+    instructorRole: "National Hackathon Winner · Former Tech Lead, Nucleus",
     summary:
       "Practical Low-Level Design (LLD) and High-Level Design (HLD) taught through real production architectures and trade-offs.",
     trialCoverage:
@@ -44,7 +44,7 @@ export const TRAINING_TOPICS: TrainingTopic[] = [
     number: "03",
     title: "Full-Stack Software Engineering",
     leadInstructor: "Rakshith D souza",
-    instructorRole: "Former Dev Lead, Nucleus · 10+ Hackathons",
+    instructorRole: "National Hackathon Winner · Former Dev Lead, Nucleus",
     summary:
       "Building and shipping robust production web platforms, API architecture, relational databases, and clean Linux developer workflows.",
     trialCoverage:
